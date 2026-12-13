@@ -31,5 +31,12 @@ export function createApp(config: RigConfig = loadConfig()) {
     );
   });
 
+  app.get('/api/digest/:night', (c) => {
+    const night = c.req.param('night');
+    const digest = loadNight(config.runsDir, night);
+    if (!digest) return c.notFound();
+    return c.json({ night, badLines: digest.badLines, rows: digest.rows });
+  });
+
   return app;
 }
