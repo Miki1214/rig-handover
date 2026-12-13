@@ -13,6 +13,8 @@ export type DigestRow = {
   lastError: string | null;
   firstAt: string;
   lastAt: string;
+  /** True when any line for this job was `fail`, so the page can mark it. */
+  failed: boolean;
 };
 
 export type StatusCounts = { ok: number; retry: number; fail: number };
@@ -104,6 +106,7 @@ export function readNight(runsDir: string, night: string): NightDigest {
         lastError: last.error ?? null,
         firstAt: first.at,
         lastAt: last.at,
+        failed: ordered.some((event) => event.status === 'fail'),
       };
     })
     .sort((a, b) => a.job.localeCompare(b.job));
